@@ -23,7 +23,7 @@ SHA256 := prebuilts/build-tools/path/$(HOST_PREBUILT_TAG)/sha256sum
 $(COS_TARGET_PACKAGE): $(INTERNAL_OTA_PACKAGE_TARGET)
 	$(hide) ln -f $(INTERNAL_OTA_PACKAGE_TARGET) $(COS_TARGET_PACKAGE)
 	$(hide) $(SHA256) $(COS_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(COS_TARGET_PACKAGE).sha256sum
-	@echo "Package Complete: $(COS_TARGET_PACKAGE)" >&2
 
 .PHONY: bacon
 bacon: $(COS_TARGET_PACKAGE) $(DEFAULT_GOAL)
+	$(hide) vendor/cos/build/tools/package_complete.sh $(COS_TARGET_PACKAGE) "Cosmic-OS $(COS_NUM_VER) $(COS_CODENAME)" >&2
