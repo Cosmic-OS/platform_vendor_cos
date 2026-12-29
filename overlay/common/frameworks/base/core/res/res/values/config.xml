@@ -188,4 +188,8 @@
     <string-array name="theming_defaults" translatable="false">
         <item>*|TONAL_SPOT|#7a3cf0</item>
     </string-array>
+
+    <!-- Colon separated list of package names that should be granted Notification Listener access.
+         The launcher needs it for notification dots and for what is playing. -->
+    <string name="config_defaultListenerAccessPackages" translatable="false">com.android.launcher3</string>
 </resources>
