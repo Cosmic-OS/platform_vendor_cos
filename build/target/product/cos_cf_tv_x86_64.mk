@@ -10,11 +10,11 @@ PRODUCT_LOCALES := en_US
 
 $(call inherit-product, device/google/cuttlefish/vsoc_x86_64_only/tv/aosp_cf.mk)
 
-include vendor/cos/build/target/product/lineage_generic_tv_target.mk
+include vendor/cos/build/target/product/cos_generic_tv_target.mk
 
 TARGET_DISABLE_EPPE := true
 TARGET_NO_KERNEL_OVERRIDE := true
 
 # Overrides
-PRODUCT_NAME := lineage_cf_tv_x86_64
-PRODUCT_MODEL := LineageOS Cuttlefish TV built for x86_64
+PRODUCT_NAME := cos_cf_tv_x86_64
+PRODUCT_MODEL := Cosmic-OS Cuttlefish TV built for x86_64

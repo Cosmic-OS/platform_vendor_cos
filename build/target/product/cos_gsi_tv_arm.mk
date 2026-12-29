@@ -1,4 +1,4 @@
-# Copyright (C) 2018-2022 The LineageOS Project
+# Copyright (C) 2018-2020 The LineageOS Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -12,12 +12,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-$(call inherit-product, device/generic/common/gsi_x86_64.mk)
+TARGET_SUPPORTS_32_BIT_APPS := true
 
-include vendor/cos/build/target/product/lineage_generic_target.mk
+$(call inherit-product, build/target/product/gsi_release.mk)
+$(call inherit-product, device/google/atv/products/aosp_tv_arm.mk)
 
-PRODUCT_USE_DYNAMIC_PARTITION_SIZE := true
+include vendor/cos/build/target/product/cos_generic_tv_target.mk
 
 TARGET_NO_KERNEL_OVERRIDE := true
 
-PRODUCT_NAME := lineage_gsi_x86_64
+PRODUCT_NAME := cos_gsi_tv_arm
+
+PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS :=

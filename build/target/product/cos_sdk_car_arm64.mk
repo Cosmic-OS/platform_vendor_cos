@@ -1,4 +1,4 @@
-# Copyright (C) 2022 The LineageOS Project
+# Copyright (C) 2018-2022 The LineageOS Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -12,19 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-include vendor/cos/build/target/product/lineage_generic_tv_target.mk
+$(call inherit-product, device/generic/car/sdk_car_arm64.mk)
 
-$(call inherit-product, device/google/atv/products/sdk_atv_x86.mk)
+include device/generic/goldfish/board/kernel/arm64.mk
 
-TARGET_KERNEL_USE := 6.1
-TARGET_NO_KERNEL_OVERRIDE := true
+include vendor/cos/build/target/product/cos_generic_car_target.mk
 
-# Enable mainline checking
-PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := relaxed
+PRODUCT_NAME := cos_sdk_car_arm64
 
-# Overrides
-PRODUCT_NAME := lineage_sdk_tv_x86
-PRODUCT_MODEL := LineageOS Android TV SDK built for x86
-
-PRODUCT_SDK_ADDON_NAME := lineage
+PRODUCT_SDK_ADDON_NAME := cos
 PRODUCT_SDK_ADDON_SYS_IMG_SOURCE_PROP := $(LOCAL_PATH)/source.properties
