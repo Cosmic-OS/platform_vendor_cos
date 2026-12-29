@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M30.5 60.0L34.0 51.5L42.0 42.0L50.0 35.6L56.0 34.5L66.0 38.0L112.0 84.0L125.5 107.0L123.0 114.0L115.0 117.5L88.0 117.5L79.0 114.0L33.0 68.0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="44" android:startY="44" android:endX="80" android:endY="80">
+                <item android:offset="0" android:color="#48050814"/>
+                <item android:offset="1" android:color="#00050814"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M30.50,60.00a11.50,11.50 0 1,0 23.00,0a11.50,11.50 0 1,0 -23.00,0Z"
+        android:fillColor="#FFFAFBFF"/>
+    <path
+        android:pathData="M40.50,50.00a15.50,15.50 0 1,0 31.00,0a15.50,15.50 0 1,0 -31.00,0Z"
+        android:fillColor="#FFFAFBFF"/>
+    <path
+        android:pathData="M58.50,61.00a10.50,10.50 0 1,0 21.00,0a10.50,10.50 0 1,0 -21.00,0Z"
+        android:fillColor="#FFFAFBFF"/>
+    <path
+        android:pathData="M44 54h23a2 2 0 0 1 2 2v13.5a2 2 0 0 1 -2 2h-23a2 2 0 0 1 -2 -2v-13.5a2 2 0 0 1 2 -2Z"
+        android:fillColor="#FFFAFBFF"/>
+    <path
+        android:pathData="M55 80V57M47 64L55 56L63 64"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#FF212A41"/>
+</vector>

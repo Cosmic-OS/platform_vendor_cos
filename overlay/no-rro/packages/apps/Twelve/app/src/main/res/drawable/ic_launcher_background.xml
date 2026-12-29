@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="24" android:startY="18" android:endX="84" android:endY="92">
+                <item android:offset="0" android:color="#FF2F3B57"/>
+                <item android:offset="1" android:color="#FF161C2E"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M64.60 24.87A31 31 0 0 1 84.53 59.38"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#26FFFFFF"/>
+    <path
+        android:pathData="M43.40 83.13A31 31 0 0 1 23.47 48.62"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#26FFFFFF"/>
+    <path
+        android:pathData="M62.21 31.45A24 24 0 0 1 77.64 58.17"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#26FFFFFF"/>
+    <path
+        android:pathData="M45.79 76.55A24 24 0 0 1 30.36 49.83"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#26FFFFFF"/>
+</vector>

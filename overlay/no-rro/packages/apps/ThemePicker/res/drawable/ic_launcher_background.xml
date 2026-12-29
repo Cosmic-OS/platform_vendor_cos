@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H54V54H0Z"
+        android:fillColor="#FFFF5757"/>
+    <path
+        android:pathData="M54 0H108V54H54Z"
+        android:fillColor="#FFFFB02E"/>
+    <path
+        android:pathData="M0 54H54V108H0Z"
+        android:fillColor="#FF4C62E8"/>
+    <path
+        android:pathData="M54 54H108V108H54Z"
+        android:fillColor="#FF14C2A8"/>
+</vector>

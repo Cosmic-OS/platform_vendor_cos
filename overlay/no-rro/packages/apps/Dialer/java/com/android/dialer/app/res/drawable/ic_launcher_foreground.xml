@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M33.6 37.6L43.8 36.6L89.8 82.6L91.9 92.8L89.8 110.2L43.8 64.2L33.6 41.7ZM43.8 64.2L61.2 61.1L70.3 64.2L116.3 110.2L116.3 118.3L112.3 119.3L89.8 110.2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="44" android:startY="44" android:endX="80" android:endY="80">
+                <item android:offset="0" android:color="#58050814"/>
+                <item android:offset="1" android:color="#00050814"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M41.00 52.51C43.94 58.28 48.68 63.00 54.45 65.96L58.94 61.47C59.49 60.92 60.30 60.73 61.02 60.98C63.30 61.73 65.77 62.14 68.30 62.14C69.42 62.14 70.34 63.06 70.34 64.18V71.30C70.34 72.42 69.42 73.34 68.30 73.34C49.14 73.34 33.62 57.82 33.62 38.66C33.62 37.54 34.54 36.62 35.66 36.62H42.80C43.92 36.62 44.84 37.54 44.84 38.66C44.84 41.21 45.25 43.66 46.00 45.94C46.23 46.66 46.06 47.45 45.49 48.02L41.00 52.51Z"
+        android:fillColor="#FFFAFBFF"/>
+    <path
+        android:pathData="M57.98 41.71A9.5 9.5 0 0 1 65.41 49.68"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#FFFF5757"/>
+    <path
+        android:pathData="M59.95 32.42A19 19 0 0 1 74.82 48.36"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#FFFF5757"/>
+</vector>

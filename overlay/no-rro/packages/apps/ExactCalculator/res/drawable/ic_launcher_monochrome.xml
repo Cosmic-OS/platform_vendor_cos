@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="31.92" android:translateY="31.92" android:scaleX="0.92" android:scaleY="0.92">
+        <path
+            android:pathData="M12 5V19M5 12H19"
+            android:strokeWidth="5.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeColor="#FFFFFFFF"/>
+        <path
+            android:pathData="M30 12H43"
+            android:strokeWidth="5.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeColor="#FFFFFFFF"/>
+        <path
+            android:pathData="M7 31L17 41M17 31L7 41"
+            android:strokeWidth="5.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeColor="#FFFFFFFF"/>
+        <path
+            android:pathData="M30 31.5H43"
+            android:strokeWidth="5.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeColor="#FFFFFFFF"/>
+        <path
+            android:pathData="M30 41H33.5"
+            android:strokeWidth="5.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeColor="#FFFFFFFF"/>
+        <path
+            android:pathData="M37.80,41.00a3.80,3.80 0 1,0 7.60,0a3.80,3.80 0 1,0 -7.60,0Z"
+            android:fillColor="#FFFFFFFF"/>
+    </group>
+</vector>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M30.0 36.0L32.0 34.0L45.0 34.0L76.0 39.5L122.0 85.5L124.0 88.0L124.0 118.0L121.0 120.0L79.0 120.0L76.0 118.0L30.0 72.0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="44" android:startY="44" android:endX="80" android:endY="80">
+                <item android:offset="0" android:color="#48050814"/>
+                <item android:offset="1" android:color="#00050814"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M30 38C30 35.8 31.8 34 34 34H45L50 39H74C76.2 39 78 40.8 78 43V70C78 72.2 76.2 74 74 74H34C31.8 74 30 72.2 30 70Z"
+        android:fillColor="#FFD5DBE8"/>
+    <path
+        android:pathData="M38 43h32a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-32a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2Z"
+        android:fillColor="#FFFAFBFF"/>
+    <group android:translateY="-1">
+    <path
+        android:pathData="M34 47h40a4 4 0 0 1 4 4v19a4 4 0 0 1 -4 4h-40a4 4 0 0 1 -4 -4v-19a4 4 0 0 1 4 -4Z"
+        android:fillColor="#38050814"/>
+    </group>
+    <path
+        android:pathData="M34 47h40a4 4 0 0 1 4 4v19a4 4 0 0 1 -4 4h-40a4 4 0 0 1 -4 -4v-19a4 4 0 0 1 4 -4Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="47" android:endX="54" android:endY="74">
+                <item android:offset="0" android:color="#FFFAFBFF"/>
+                <item android:offset="1" android:color="#FFE9EDF7"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M48.3 57h11.4a2.3 2.3 0 0 1 2.3 2.3v0a2.3 2.3 0 0 1 -2.3 2.3h-11.4a2.3 2.3 0 0 1 -2.3 -2.3v0a2.3 2.3 0 0 1 2.3 -2.3Z"
+        android:fillColor="#FFF58A1C"/>
+</vector>

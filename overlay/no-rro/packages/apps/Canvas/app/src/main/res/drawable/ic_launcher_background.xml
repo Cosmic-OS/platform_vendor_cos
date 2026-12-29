@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="24" android:startY="18" android:endX="84" android:endY="92">
+                <item android:offset="0" android:color="#FFFAFBFF"/>
+                <item android:offset="1" android:color="#FFD5DBE8"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M0 74C18 62 30 92 50 82S84 74 108 86V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="20" android:startY="70" android:endX="80" android:endY="96">
+                <item android:offset="0" android:color="#FFFF5757"/>
+                <item android:offset="1" android:color="#FFE03A48"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
