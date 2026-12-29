@@ -2,6 +2,7 @@
 #
 # Copyright (C) 2016 The CyanogenMod Project
 #               2017-2024 The LineageOS Project
+#               2026 Cosmic-OS
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,45 +21,32 @@ PARAM_OUT=$1
 PARAM_GENDIR=$2
 PARAM_BOOTANIMATION_TAR=$3
 PARAM_DESC_TXT=$4
-PARAM_MOGRIFY=$5
-PARAM_SOONG_ZIP=$6
-PARAM_TARGET_SCREEN_HEIGHT=$7
-PARAM_TARGET_SCREEN_WIDTH=$8
-PARAM_TARGET_BOOTANIMATION_HALF_RES=$9
+PARAM_SOONG_ZIP=$5
+SCREENHEIGHT=$6
+SCREENWIDTH=$7
 
 INTERMEDIATES=$PARAM_GENDIR/intermediates
 
+rm -rf $INTERMEDIATES
 mkdir -p $INTERMEDIATES
 
-tar xfp $PARAM_BOOTANIMATION_TAR -C $INTERMEDIATES
+tar xf $PARAM_BOOTANIMATION_TAR -C $INTERMEDIATES
 
-SCREENWIDTH=$PARAM_TARGET_SCREEN_WIDTH
-SCREENHEIGHT=$PARAM_TARGET_SCREEN_HEIGHT
-
+# The frames are square. trim.txt places them in the middle of the screen, as wide as its short side.
 if [ $SCREENHEIGHT -lt $SCREENWIDTH ]; then
-    ANIMWIDTH=$SCREENHEIGHT
+    SIZE=$SCREENHEIGHT
 else
-    ANIMWIDTH=$SCREENWIDTH
+    SIZE=$SCREENWIDTH
 fi
-ANIMHEIGHT=$(expr $ANIMWIDTH / 3);
+TRIM="${SIZE}x${SIZE}+$(((SCREENWIDTH - SIZE) / 2))+$(((SCREENHEIGHT - SIZE) / 2))"
 
-if [ "$PARAM_TARGET_BOOTANIMATION_HALF_RES" = "true" ]; then
-    OUTPUTWIDTH="$(expr "$SCREENWIDTH" / 2)"
-    OUTPUTHEIGHT="$(expr "$SCREENHEIGHT" / 2)"
-    IMAGEWIDTH="$(expr "$ANIMWIDTH" / 2)"
-else
-    OUTPUTWIDTH=$SCREENWIDTH
-    OUTPUTHEIGHT=$SCREENHEIGHT
-    IMAGEWIDTH=$ANIMWIDTH
-fi
+for PART in $INTERMEDIATES/part*; do
+    for FRAME in $PART/*.jpg; do
+        echo "$TRIM"
+    done > $PART/trim.txt
+done
 
-IMAGEHEIGHT=$(expr $IMAGEWIDTH / 3);
-RESOLUTION="$IMAGEWIDTH"x"$IMAGEHEIGHT";
-FULLRES="${OUTPUTWIDTH}x${OUTPUTHEIGHT}";
-
-$PARAM_MOGRIFY -resize $RESOLUTION -background black -gravity center -extent $FULLRES -colors 256 $INTERMEDIATES/*/*.png;
-
-echo "$SCREENWIDTH $SCREENHEIGHT 60" > $INTERMEDIATES/desc.txt;
+echo "$SCREENWIDTH $SCREENHEIGHT 30" > $INTERMEDIATES/desc.txt
 cat $PARAM_DESC_TXT >> $INTERMEDIATES/desc.txt
 
 $PARAM_SOONG_ZIP -L 0 -o $PARAM_OUT -C $INTERMEDIATES -D $INTERMEDIATES
