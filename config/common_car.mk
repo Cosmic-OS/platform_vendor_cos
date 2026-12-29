@@ -1,5 +1,5 @@
 # Inherit common Lineage stuff
-$(call inherit-product, vendor/lineage/config/common.mk)
+$(call inherit-product, vendor/cos/config/common.mk)
 
 SYSTEM_OPTIMIZE_JAVA := false
 

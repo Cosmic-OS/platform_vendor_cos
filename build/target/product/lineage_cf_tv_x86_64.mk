@@ -10,7 +10,7 @@ PRODUCT_LOCALES := en_US
 
 $(call inherit-product, device/google/cuttlefish/vsoc_x86_64_only/tv/aosp_cf.mk)
 
-include vendor/lineage/build/target/product/lineage_generic_tv_target.mk
+include vendor/cos/build/target/product/lineage_generic_tv_target.mk
 
 TARGET_DISABLE_EPPE := true
 TARGET_NO_KERNEL_OVERRIDE := true
