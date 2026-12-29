@@ -324,9 +324,9 @@ function githubremote()
         REMOTE=$(git config --get remote.clo.projectname)
     fi
 
-    local PROJECT=$(echo $REMOTE | sed -e "s#platform/#android/#g; s#/#_#g")
+    local PROJECT=$(echo $REMOTE | sed -e "s#/#_#g")
 
-    git remote add github https://github.com/LineageOS/$PROJECT
+    git remote add github https://github.com/Cosmic-OS/$PROJECT
     echo "Remote 'github' created"
 }
 

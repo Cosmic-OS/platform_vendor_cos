@@ -31,6 +31,11 @@ dryrun = os.getenv('ROOMSERVICE_DRYRUN') == 'true'
 if dryrun:
     print('Dry run roomservice, no change will be made.')
 
+# Device repositories live here
+DEVICE_ORG = 'Cosmic-Devices'
+DEVICE_REVISION = 'halley-release'
+LINEAGE_FALLBACK = 'lineage-24.0'
+
 product = sys.argv[1]
 
 if len(sys.argv) > 2:
@@ -45,27 +50,31 @@ except IndexError:
 
 if not depsonly:
     print(
-        f'Device {device} not found. Attempting to retrieve device repository from LineageOS Github (http://github.com/LineageOS).'
+        f'Device {device} not found. Attempting to retrieve device repository from {DEVICE_ORG} Github (https://github.com/{DEVICE_ORG}).'
     )
 
 repositories = []
 
 if not depsonly:
-    githubreq = urllib.request.Request(
-        'https://raw.githubusercontent.com/LineageOS/mirror/main/default.xml'
-    )
-    try:
-        result = ElementTree.fromstring(
-            urllib.request.urlopen(githubreq, timeout=10).read().decode()
+    page = 1
+    while True:
+        githubreq = urllib.request.Request(
+            f'https://api.github.com/orgs/{DEVICE_ORG}/repos?per_page=100&page={page}'
         )
-    except urllib.error.URLError:
-        print('Failed to fetch data from GitHub')
-        sys.exit(1)
-    except ValueError:
-        print('Failed to parse return data from GitHub')
-        sys.exit(1)
-    for res in result.findall('.//project'):
-        repositories.append(res.attrib['name'][10:])
+        try:
+            result = json.loads(
+                urllib.request.urlopen(githubreq, timeout=10).read().decode()
+            )
+        except urllib.error.URLError:
+            print('Failed to fetch data from GitHub')
+            sys.exit(1)
+        except ValueError:
+            print('Failed to parse return data from GitHub')
+            sys.exit(1)
+        repositories += [res['name'] for res in result]
+        if len(result) < 100:
+            break
+        page += 1
 
 local_manifests = r'.repo/local_manifests'
 if not os.path.exists(local_manifests):
@@ -132,7 +141,9 @@ def get_from_manifest(devicename):
             lm = ElementTree.Element('manifest')
 
         for localpath in lm.findall('project'):
-            if re.search(f'android_device_.*_{device}$', localpath.get('name')):
+            if re.search(
+                f'(^|/)(android_)?device_.*_{device}$', localpath.get('name')
+            ):
                 return localpath.get('path')
 
     return None
@@ -161,16 +172,17 @@ def is_in_manifest(tag, attr, attr_value):
         if localpath.get(attr) == attr_value:
             return True
 
-    # ... and don't forget the lineage snippet
-    try:
-        lm = ElementTree.parse('.repo/manifests/snippets/lineage.xml')
-        lm = lm.getroot()
-    except Exception:
-        lm = ElementTree.Element('manifest')
+    # ... and don't forget the snippets
+    for snippet in ('lineage', 'cosmic', 'cosmic-bridge'):
+        try:
+            lm = ElementTree.parse(f'.repo/manifests/snippets/{snippet}.xml')
+            lm = lm.getroot()
+        except Exception:
+            lm = ElementTree.Element('manifest')
 
-    for localpath in lm.findall(tag):
-        if localpath.get(attr) == attr_value:
-            return True
+        for localpath in lm.findall(tag):
+            if localpath.get(attr) == attr_value:
+                return True
 
     return False
 
@@ -211,7 +223,7 @@ def add_to_manifest(dependencies):
             repo_revision = dependency['branch']
             print(f'Checking if {repo_target} is fetched from {repo_name}')
             if is_in_manifest('project', 'path', repo_target):
-                print(f'LineageOS/{repo_name} already fetched to {repo_target}')
+                print(f'{repo_name} already fetched to {repo_target}')
                 continue
 
             project = ElementTree.Element(
@@ -219,7 +231,7 @@ def add_to_manifest(dependencies):
                 attrib={
                     'path': repo_target,
                     'remote': 'github',
-                    'name': f'LineageOS/{repo_name}',
+                    'name': repo_name,
                     'revision': repo_revision,
                 },
             )
@@ -227,7 +239,6 @@ def add_to_manifest(dependencies):
                 # aosp- remotes are only used for kernel prebuilts, thus they
                 # don't let you customize clone-depth/revision.
                 if repo_remote.startswith('aosp-'):
-                    project.attrib['name'] = repo_name
                     project.attrib['remote'] = repo_remote
                     project.attrib['clone-depth'] = '1'
                     del project.attrib['revision']
@@ -252,7 +263,12 @@ def add_to_manifest(dependencies):
 
 def fetch_dependencies(repo_path):
     print(f'Looking for dependencies in {repo_path}')
-    dependencies_path = repo_path + '/lineage.dependencies'
+    dependencies_path = repo_path + '/cos.dependencies'
+    dependencies_org = DEVICE_ORG
+    if not os.path.exists(dependencies_path):
+        # Trees we use straight from LineageOS
+        dependencies_path = repo_path + '/lineage.dependencies'
+        dependencies_org = 'LineageOS'
     syncable_repos = []
     verify_repos = []
 
@@ -263,6 +279,16 @@ def fetch_dependencies(repo_path):
 
         for dependency in dependencies:
             dependency_type = dependency.get('type', 'project')
+
+            # Use "org/name" for repositories from another organization
+            if (
+                dependency_type == 'project'
+                and dependency.get('remote', 'github') == 'github'
+                and '/' not in dependency['repository']
+            ):
+                dependency['repository'] = (
+                    f'{dependencies_org}/{dependency["repository"]}'
+                )
 
             if dependency_type == 'kernel':
                 include_name = (
@@ -314,7 +340,10 @@ def fetch_dependencies(repo_path):
 
 
 def get_default_or_fallback_revision(repo_name):
-    default_revision = get_default_revision()
+    if repo_name.startswith(f'{DEVICE_ORG}/'):
+        default_revision = DEVICE_REVISION
+    else:
+        default_revision = get_default_revision()
     print(f'Default revision: {default_revision}')
     print('Checking branch info')
 
@@ -324,7 +353,7 @@ def get_default_or_fallback_revision(repo_name):
                 'git',
                 'ls-remote',
                 '-h',
-                'https://:@github.com/LineageOS/' + repo_name,
+                'https://:@github.com/' + repo_name,
             ],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -335,6 +364,11 @@ def get_default_or_fallback_revision(repo_name):
 
     if default_revision in branches:
         return default_revision
+
+    # LineageOS only branches the repositories it changes
+    if repo_name.startswith('LineageOS/') and LINEAGE_FALLBACK in branches:
+        print(f'Using fallback branch: {LINEAGE_FALLBACK}')
+        return LINEAGE_FALLBACK
 
     if os.getenv('ROOMSERVICE_BRANCHES'):
         fallbacks = list(
@@ -368,12 +402,13 @@ if depsonly:
 
 else:
     for repo_name in repositories:
-        if re.match(r'^android_device_[^_]*_' + device + '$', repo_name):
+        if match := re.match(
+            r'^(?:android_)?device_([^_]*)_' + device + '$', repo_name
+        ):
             print(f'Found repository: {repo_name}')
 
-            manufacturer = repo_name.replace('android_device_', '').replace(
-                '_' + device, ''
-            )
+            manufacturer = match.group(1)
+            repo_name = f'{DEVICE_ORG}/{repo_name}'
             repo_path = f'device/{manufacturer}/{device}'
             revision = get_default_or_fallback_revision(repo_name)
             if revision == '':
@@ -399,5 +434,5 @@ else:
             sys.exit()
 
 print(
-    f'Repository for {device} not found in the LineageOS Github repository list. If this is in error, you may need to manually add it to your local_manifests/roomservice.xml.'
+    f'Repository for {device} not found in the {DEVICE_ORG} Github repository list. If this is in error, you may need to manually add it to your local_manifests/roomservice.xml.'
 )
