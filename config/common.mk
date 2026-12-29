@@ -147,7 +147,7 @@ endif
 
 ifeq ($(PRODUCT_IS_AUTOMOTIVE),)
 PRODUCT_PACKAGES += \
-    LineageParts \
+    Galaxy \
     LineageSetupWizard
 endif
 

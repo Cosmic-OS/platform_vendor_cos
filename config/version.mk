@@ -26,7 +26,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.cos.codename=$(COS_CODENAME) \
     ro.cos.releasetype=$(COS_BUILD_TYPE)
 
-# Read by lineage-sdk, Settings, Updater and backuptool
+# Read by cosmic-sdk, Settings, Updater and backuptool
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.lineage.version=$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(COS_BUILD_DATE)-$(COS_BUILD_TYPE)-$(COS_BUILD) \
     ro.lineage.display.version=$(COS_VERSION) \
