@@ -1,4 +1,4 @@
-# Inherit mobile mini common Lineage stuff
+# Inherit mobile mini common Cosmic-OS stuff
 $(call inherit-product, vendor/cos/config/common_mobile_mini.mk)
 
 $(call inherit-product, vendor/cos/config/telephony.mk)

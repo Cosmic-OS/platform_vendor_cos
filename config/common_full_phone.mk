@@ -1,4 +1,4 @@
-# Inherit mobile full common Lineage stuff
+# Inherit mobile full common Cosmic-OS stuff
 $(call inherit-product, vendor/cos/config/common_mobile_full.mk)
 
 # Enable support of one-handed mode

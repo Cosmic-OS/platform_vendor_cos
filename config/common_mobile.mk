@@ -1,12 +1,12 @@
-# Inherit common mobile Lineage stuff
+# Inherit common mobile Cosmic-OS stuff
 $(call inherit-product, vendor/cos/config/common.mk)
 
 # Include AOSP audio files
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackage14.mk)
 include vendor/cos/config/aosp_audio.mk
 
-# Include Lineage audio files
-include vendor/cos/config/lineage_audio.mk
+# Include Cosmic-OS audio files
+include vendor/cos/config/cos_audio.mk
 $(call inherit-product, vendor/cos/audio/audio.mk)
 
 # Default notification/alarm sounds
@@ -45,8 +45,8 @@ PRODUCT_PACKAGES += \
 
 ifneq ($(WITH_COS_CHARGER),false)
 PRODUCT_PACKAGES += \
-    lineage_charger_animation \
-    lineage_charger_animation_vendor
+    cos_charger_animation \
+    cos_charger_animation_vendor
 endif
 
 # Credential storage

@@ -53,10 +53,10 @@ PRODUCT_COPY_FILES += \
     vendor/cos/prebuilt/common/bin/backuptool.functions:install/bin/backuptool.functions
 
 PRODUCT_PACKAGES += \
-    50-lineage.sh
+    50-cosmic.sh
 
 PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
-    system/addon.d/50-lineage.sh
+    system/addon.d/50-cosmic.sh
 
 ifneq ($(strip $(AB_OTA_PARTITIONS) $(AB_OTA_POSTINSTALL_CONFIG)),)
 PRODUCT_COPY_FILES += \
@@ -75,13 +75,13 @@ PRODUCT_PRODUCT_PROPERTIES += \
 endif
 endif
 
-# Lineage-specific broadcast actions whitelist
+# Cosmic-OS-specific broadcast actions whitelist
 PRODUCT_COPY_FILES += \
-    vendor/cos/config/permissions/lineage-sysconfig.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/lineage-sysconfig.xml
+    vendor/cos/config/permissions/cos-sysconfig.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/cos-sysconfig.xml
 
-# Lineage-specific init rc file
+# Cosmic-OS-specific init rc file
 PRODUCT_COPY_FILES += \
-    vendor/cos/prebuilt/common/etc/init/init.lineage-system_ext.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.lineage-system_ext.rc
+    vendor/cos/prebuilt/common/etc/init/init.cos-system_ext.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.cos-system_ext.rc
 
 # Enable SIP+VoIP on all targets
 PRODUCT_COPY_FILES += \
@@ -93,9 +93,9 @@ PRODUCT_COPY_FILES += \
 
 # Component overrides
 PRODUCT_PACKAGES += \
-    lineage-component-overrides.xml
+    cos-component-overrides.xml
 
-# This is Lineage!
+# This is based on LineageOS
 PRODUCT_COPY_FILES += \
     vendor/cos/config/permissions/org.lineageos.android.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/org.lineageos.android.xml
 
@@ -104,7 +104,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.control_privapp_permissions=enforce
 
 # Lineage SDK
-include vendor/cos/config/lineage_sdk_common.mk
+include vendor/cos/config/cos_sdk_common.mk
 
 # Do not include art debug targets
 PRODUCT_ART_TARGET_INCLUDE_DEBUG_BUILD := false
@@ -134,11 +134,11 @@ PRODUCT_PACKAGES += \
     bootanimation.zip \
     bootanimation-dark.zip
 
-# Lineage interfaces
+# Cosmic-OS interfaces
 PRODUCT_PACKAGES += \
     framework_compatibility_matrix.lineage.xml
 
-# Lineage packages
+# Cosmic-OS packages
 ifeq ($(PRODUCT_IS_ATV),)
 PRODUCT_PACKAGES += \
     ExactCalculator \
@@ -148,7 +148,7 @@ endif
 ifeq ($(PRODUCT_IS_AUTOMOTIVE),)
 PRODUCT_PACKAGES += \
     Galaxy \
-    LineageSetupWizard
+    CosmicSetupWizard
 endif
 
 PRODUCT_PACKAGES += \
@@ -156,14 +156,14 @@ PRODUCT_PACKAGES += \
     Updater
 
 PRODUCT_COPY_FILES += \
-    vendor/cos/prebuilt/common/etc/init/init.lineage-updater.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.lineage-updater.rc
+    vendor/cos/prebuilt/common/etc/init/init.cos-updater.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.cos-updater.rc
 
 # Config
 PRODUCT_PACKAGES += \
     SimpleDeviceConfig \
     SimpleSettingsConfig
 
-# Extra tools in Lineage
+# Extra tools in Cosmic-OS
 PRODUCT_PACKAGES += \
     bash \
     curl \
@@ -277,7 +277,7 @@ PRODUCT_PACKAGE_OVERLAYS += \
 
 PRODUCT_PACKAGES += \
     DocumentsUIOverlay \
-    LineageFrameworksOverlay \
+    CosmicFrameworksOverlay \
     NetworkStackOverlay \
     PermissionControllerOverlay
 

@@ -15,9 +15,9 @@ genrule {
     ],
     out: ["bootanimation.zip"],
 
-    cmd: select((soong_config_variable("lineage_bootanimation", "height"),
-                 soong_config_variable("lineage_bootanimation", "width"),
-                 soong_config_variable("lineage_bootanimation", "prebuilt_file")), {
+    cmd: select((soong_config_variable("cos_bootanimation", "height"),
+                 soong_config_variable("cos_bootanimation", "width"),
+                 soong_config_variable("cos_bootanimation", "prebuilt_file")), {
         (any @ height, any @ width, any @ prebuilt_file):
             "cp ../../../../../" + prebuilt_file + " $(out)",
         (any @ height, any @ width, default):

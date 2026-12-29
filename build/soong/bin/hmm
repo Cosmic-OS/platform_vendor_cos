@@ -1,4 +1,4 @@
-function __print_lineage_functions_help() {
+function __print_cos_functions_help() {
 cat <<EOF
 Additional Cosmic-OS functions:
 - brunch:          Runs "breakfast" and "mka bacon" for the provided device target.

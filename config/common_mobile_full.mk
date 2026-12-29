@@ -1,4 +1,4 @@
-# Inherit common Lineage stuff
+# Inherit common Cosmic-OS stuff
 $(call inherit-product, vendor/cos/config/common_mobile.mk)
 
 PRODUCT_SIZE := full
@@ -35,6 +35,6 @@ PRODUCT_PACKAGES += \
     fonts_customization.xml \
     FontGoogleSansFlexOverlay
 
-# Include Lineage LatinIME dictionaries
+# Include Cosmic-OS LatinIME dictionaries
 PRODUCT_PACKAGE_OVERLAYS += vendor/cos/overlay/dictionaries
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += vendor/cos/overlay/dictionaries

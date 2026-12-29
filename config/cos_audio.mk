@@ -1,5 +1,5 @@
 #
-# Lineage Audio Files
+# Cosmic-OS Audio Files
 #
 
 ALARM_PATH := vendor/cos/prebuilt/common/media/audio/alarms

@@ -1,7 +1,7 @@
-# Inherit common Lineage stuff
+# Inherit common Cosmic-OS stuff
 $(call inherit-product, vendor/cos/config/common.mk)
 
 SYSTEM_OPTIMIZE_JAVA := false
 
-# Inherit Lineage car device tree
+# Inherit Cosmic-OS car device tree
 $(call inherit-product, device/cosmic/car/lineage_car.mk)
