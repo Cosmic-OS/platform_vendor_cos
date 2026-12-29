@@ -27,3 +27,10 @@ $(COS_TARGET_PACKAGE): $(INTERNAL_OTA_PACKAGE_TARGET)
 .PHONY: bacon
 bacon: $(COS_TARGET_PACKAGE) $(DEFAULT_GOAL)
 	$(hide) vendor/cos/build/tools/package_complete.sh $(COS_TARGET_PACKAGE) "Cosmic-OS $(COS_NUM_VER) $(COS_CODENAME)" >&2
+
+# Emulator images are packaged by device/generic/goldfish
+ifneq ($(filter cos_sdk_% sdk_% gcar_%,$(TARGET_PRODUCT)),)
+.PHONY: emu_img_zip
+emu_img_zip:
+	$(hide) vendor/cos/build/tools/package_complete.sh $(INTERNAL_EMULATOR_PACKAGE_TARGET) "Cosmic-OS $(COS_NUM_VER) $(COS_CODENAME)" >&2
+endif
