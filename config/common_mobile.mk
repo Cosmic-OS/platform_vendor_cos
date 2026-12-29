@@ -90,5 +90,5 @@ PRODUCT_PACKAGES += \
 
 # Wi-Fi Display
 ifneq ($(TARGET_PROVIDES_WFD),true)
-$(call inherit-product, hardware/lineage/wfd/wfd.mk)
+$(call inherit-product, hardware/cosmic/wfd/wfd.mk)
 endif

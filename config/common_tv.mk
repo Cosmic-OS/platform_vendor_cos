@@ -5,7 +5,7 @@ $(call inherit-product, vendor/cos/config/common.mk)
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioTv.mk)
 
 # Inherit Lineage atv device tree
-$(call inherit-product, device/lineage/atv/lineage_atv.mk)
+$(call inherit-product, device/cosmic/atv/lineage_atv.mk)
 
 # AOSP packages
 PRODUCT_PACKAGES += \
