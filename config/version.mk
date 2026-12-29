@@ -1,45 +1,34 @@
+# Cosmic-OS version
+COS_NUM_VER := 17.0
+COS_CODENAME := Halley
+
+# LineageOS version we are based on
 PRODUCT_VERSION_MAJOR = 24
 PRODUCT_VERSION_MINOR = 2
 
-ifeq ($(LINEAGE_VERSION_APPEND_TIME_OF_DAY),true)
-    LINEAGE_BUILD_DATE := $(shell date -u +%Y%m%d_%H%M%S)
+ifeq ($(COS_VERSION_APPEND_TIME_OF_DAY),true)
+    COS_BUILD_DATE := $(shell date -u +%Y%m%d_%H%M%S)
 else
-    LINEAGE_BUILD_DATE := $(shell date -u +%Y%m%d)
+    COS_BUILD_DATE := $(shell date -u +%Y%m%d)
 endif
 
-# Set LINEAGE_BUILDTYPE from the env RELEASE_TYPE, for jenkins compat
-
-ifndef LINEAGE_BUILDTYPE
-    ifdef RELEASE_TYPE
-        # Starting with "LINEAGE_" is optional
-        RELEASE_TYPE := $(shell echo $(RELEASE_TYPE) | sed -e 's|^LINEAGE_||g')
-        LINEAGE_BUILDTYPE := $(RELEASE_TYPE)
-    endif
+# We build unofficial by default
+ifneq ($(COS_BUILD_TYPE),OFFICIAL)
+    COS_BUILD_TYPE := UNOFFICIAL
 endif
 
-# Filter out random types, so it'll reset to UNOFFICIAL
-ifeq ($(filter RELEASE NIGHTLY SNAPSHOT EXPERIMENTAL,$(LINEAGE_BUILDTYPE)),)
-    LINEAGE_BUILDTYPE := UNOFFICIAL
-    LINEAGE_EXTRAVERSION :=
-endif
+COS_VERSION := $(COS_NUM_VER)-$(COS_CODENAME)-$(COS_BUILD)-$(COS_BUILD_TYPE)-$(COS_BUILD_DATE)
 
-ifeq ($(LINEAGE_BUILDTYPE), UNOFFICIAL)
-    ifneq ($(TARGET_UNOFFICIAL_BUILD_ID),)
-        LINEAGE_EXTRAVERSION := -$(TARGET_UNOFFICIAL_BUILD_ID)
-    endif
-endif
-
-LINEAGE_VERSION_SUFFIX := $(LINEAGE_BUILD_DATE)-$(LINEAGE_BUILDTYPE)$(LINEAGE_EXTRAVERSION)-$(LINEAGE_BUILD)
-
-# Internal version
-LINEAGE_VERSION := $(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(LINEAGE_VERSION_SUFFIX)
-
-# Display version
-LINEAGE_DISPLAY_VERSION := $(PRODUCT_VERSION_MAJOR)-$(LINEAGE_VERSION_SUFFIX)
-
-# LineageOS version properties
+# Cosmic-OS version properties
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.lineage.version=$(LINEAGE_VERSION) \
-    ro.lineage.display.version=$(LINEAGE_DISPLAY_VERSION) \
+    ro.cos.version=$(COS_VERSION) \
+    ro.cos.build.version=$(COS_NUM_VER) \
+    ro.cos.codename=$(COS_CODENAME) \
+    ro.cos.releasetype=$(COS_BUILD_TYPE)
+
+# Read by lineage-sdk, Settings, Updater and backuptool
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.lineage.version=$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(COS_BUILD_DATE)-$(COS_BUILD_TYPE)-$(COS_BUILD) \
+    ro.lineage.display.version=$(COS_VERSION) \
     ro.lineage.build.version=$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR) \
-    ro.lineage.releasetype=$(LINEAGE_BUILDTYPE)
+    ro.lineage.releasetype=$(COS_BUILD_TYPE)

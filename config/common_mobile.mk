@@ -43,7 +43,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     charger_res_images
 
-ifneq ($(WITH_LINEAGE_CHARGER),false)
+ifneq ($(WITH_COS_CHARGER),false)
 PRODUCT_PACKAGES += \
     lineage_charger_animation \
     lineage_charger_animation_vendor
@@ -59,7 +59,7 @@ PRODUCT_COPY_FILES += \
 
 # Legal
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.lineagelegal.url=https://lineageos.org/legal
+    ro.lineagelegal.url=https://github.com/Cosmic-OS
 
 # Media
 PRODUCT_PRODUCT_PROPERTIES += \
