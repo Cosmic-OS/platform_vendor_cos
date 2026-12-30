@@ -19,7 +19,7 @@ PRODUCT_PACKAGES += \
     AvatarPicker \
     Backgrounds \
     Canvas \
-    Glimpse \
+    Gallery \
     LatinIME
 
 ifeq ($(PRODUCT_TYPE), go)
