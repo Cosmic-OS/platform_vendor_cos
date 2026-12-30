@@ -23,6 +23,9 @@ PRODUCT_MODULE_BUILD_FROM_SOURCE := true
 # Enable mainline checking
 PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := relaxed
 
+# What the emulator can do
+PRODUCT_PACKAGE_OVERLAYS += vendor/cos/overlay/emulator
+
 # Overrides
 PRODUCT_NAME := cos_sdk_phone_arm64
 PRODUCT_MODEL := Cosmic-OS Android SDK built for arm64
