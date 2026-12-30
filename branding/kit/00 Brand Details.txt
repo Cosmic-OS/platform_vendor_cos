@@ -1,0 +1,30 @@
+COSMIC-OS BRAND DETAILS
+
+NAME
+Cosmic-OS (with the hyphen, capital C, O and S)
+
+CURRENT RELEASE
+Halley, Android 17
+
+COLOURS
+Comet gold    #EFC27A  The glow of the comet, and what matters on dark
+Bronze        #B8732E  The same accent on light backgrounds
+Paper         #F6F4F0  Logo and text on dark
+Ink           #14161D  Logo and text on light
+Night         #08090E  Behind the gold comet
+Violet night  #05040D  Behind announcements
+Horizon       #7A3CDC  The glow along the bottom
+
+FONT
+Jost. Medium (500) for headlines, regular (400) for the rest. It is in "12 Fonts".
+
+LOGO
+A comet around a black hole. Its tail draws the C of Cosmic.
+Keep free space around it, at least as wide as the head of the comet.
+Below about 32 pixels use the files in "01 Logo/SVG/For small sizes".
+
+THE EIGHT WORLDS
+Launchpad, Umbra, Europa, Olympus, Lyra, Cassini, Cygnus, Voyager
+
+LINK
+https://github.com/Cosmic-OS
