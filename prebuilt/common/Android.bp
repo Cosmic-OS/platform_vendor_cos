@@ -17,7 +17,7 @@ prebuilt_addon_d {
     src: "bin/50-cosmic.sh",
 }
 
-// The scenes of the lock screen: what is far away, and what stands in front of the clock. All of them are our own pictures, some
+// The scenes of the lock screen and of home: what is far away, and what stands in front of it. All of them are our own pictures, some
 // of them made from models and maps that NASA gives to everybody.
 phony {
     name: "cosmic_scenes",
