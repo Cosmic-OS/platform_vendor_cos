@@ -16,3 +16,76 @@ prebuilt_addon_d {
     name: "50-cosmic.sh",
     src: "bin/50-cosmic.sh",
 }
+
+// The scenes of the lock screen: what is far away, and what stands in front of the clock. All of them are our own pictures, some
+// of them made from models and maps that NASA gives to everybody.
+phony {
+    name: "cosmic_scenes",
+    required: [
+        "cosmic_scene_astronaut",
+        "cosmic_scene_europa",
+        "cosmic_scene_hole",
+        "cosmic_scene_lyra",
+        "cosmic_scene_mars",
+        "cosmic_scene_saturn",
+        "cosmic_scene_sun",
+        "cosmic_scene_voyager",
+    ],
+    product_specific: true,
+}
+
+prebuilt_media {
+    name: "cosmic_scene_astronaut",
+    product_specific: true,
+    srcs: ["media/scenes/astronaut/*.webp"],
+    relative_install_path: "cosmic/scenes/astronaut",
+}
+
+prebuilt_media {
+    name: "cosmic_scene_europa",
+    product_specific: true,
+    srcs: ["media/scenes/europa/*.webp"],
+    relative_install_path: "cosmic/scenes/europa",
+}
+
+prebuilt_media {
+    name: "cosmic_scene_hole",
+    product_specific: true,
+    srcs: ["media/scenes/hole/*.webp"],
+    relative_install_path: "cosmic/scenes/hole",
+}
+
+prebuilt_media {
+    name: "cosmic_scene_lyra",
+    product_specific: true,
+    srcs: ["media/scenes/lyra/*.webp"],
+    relative_install_path: "cosmic/scenes/lyra",
+}
+
+prebuilt_media {
+    name: "cosmic_scene_mars",
+    product_specific: true,
+    srcs: ["media/scenes/mars/*.webp"],
+    relative_install_path: "cosmic/scenes/mars",
+}
+
+prebuilt_media {
+    name: "cosmic_scene_saturn",
+    product_specific: true,
+    srcs: ["media/scenes/saturn/*.webp"],
+    relative_install_path: "cosmic/scenes/saturn",
+}
+
+prebuilt_media {
+    name: "cosmic_scene_sun",
+    product_specific: true,
+    srcs: ["media/scenes/sun/*.webp"],
+    relative_install_path: "cosmic/scenes/sun",
+}
+
+prebuilt_media {
+    name: "cosmic_scene_voyager",
+    product_specific: true,
+    srcs: ["media/scenes/voyager/*.webp"],
+    relative_install_path: "cosmic/scenes/voyager",
+}

@@ -39,6 +39,10 @@ endif
 PRODUCT_PACKAGES += \
     Launcher3Overlay
 
+# Lock screen
+PRODUCT_PACKAGES += \
+    cosmic_scenes
+
 # Charger
 PRODUCT_PACKAGES += \
     charger_res_images
