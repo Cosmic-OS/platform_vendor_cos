@@ -24,6 +24,7 @@ phony {
     required: [
         "cosmic_scene_astronaut",
         "cosmic_scene_europa",
+        "cosmic_scene_globes",
         "cosmic_scene_hole",
         "cosmic_scene_lyra",
         "cosmic_scene_mars",
@@ -46,6 +47,14 @@ prebuilt_media {
     product_specific: true,
     srcs: ["media/scenes/europa/*.webp"],
     relative_install_path: "cosmic/scenes/europa",
+}
+
+// The ground of the planets in every sky, and the gas between them.
+prebuilt_media {
+    name: "cosmic_scene_globes",
+    product_specific: true,
+    srcs: ["media/scenes/globes/*.webp"],
+    relative_install_path: "cosmic/scenes/globes",
 }
 
 prebuilt_media {
