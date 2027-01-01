@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The computer's keyboard is the phone's too, which must not hide the one on the screen -->
+    <bool name="def_show_ime_with_hard_keyboard">true</bool>
+</resources>
