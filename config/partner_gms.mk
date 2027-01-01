@@ -36,6 +36,8 @@ ifeq ($(WITH_GMS),true)
             else
                 $(call inherit-product-if-exists, vendor/partner_gms/products/gms.mk)
             endif
+        else
+            $(call inherit-product, vendor/cos/config/gapps.mk)
         endif
 
         ifneq (,$(wildcard vendor/partner_modules))

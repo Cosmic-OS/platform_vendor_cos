@@ -12,6 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# The Google apps in vendor/gapps are for arm64 phones
+WITH_GMS ?= false
+
 $(call inherit-product, vendor/cos/config/common_full_phone.mk)
 
 # Allow building otatools

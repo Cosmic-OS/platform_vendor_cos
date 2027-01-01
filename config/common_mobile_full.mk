@@ -1,3 +1,6 @@
+# Phones and tablets come with a few Google apps, see gapps.mk
+WITH_GMS ?= true
+
 # Inherit common Cosmic-OS stuff
 $(call inherit-product, vendor/cos/config/common_mobile.mk)
 

@@ -5,7 +5,7 @@ Cosmic-OS
 
 Vendor configuration for Cosmic-OS Halley 17.0.
 
-See the [manifest](https://github.com/Cosmic-OS/platform_manifest) for sync and build instructions.
+See the [page of Cosmic-OS](https://github.com/Cosmic-OS) for how to sync and build. Google apps are part of builds for phones and tablets, see [config/gapps.mk](config/gapps.mk); `WITH_GMS=false` leaves them out.
 
 Logos, wallpaper and release artwork are in [branding](branding).
 
