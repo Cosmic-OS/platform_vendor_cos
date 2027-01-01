@@ -12,12 +12,16 @@ else
     COS_BUILD_DATE := $(shell date -u +%Y%m%d)
 endif
 
-# Builds are unofficial unless asked otherwise. Only devices that are listed in vendor/ota can be official: their phones
-# are told about updates from there, see its README.
+# Builds are unofficial unless asked otherwise, in the environment or by the device. Only devices that are listed in
+# vendor/ota can be official: their phones are told about updates from there, see its README. These updates only install
+# on a build that is signed with the same keys, so a build without keys of its own is never official.
 ifneq ($(COS_BUILD_TYPE),OFFICIAL)
     COS_BUILD_TYPE := UNOFFICIAL
 else ifeq ($(wildcard vendor/ota/devices/$(COS_BUILD).json),)
     $(error $(COS_BUILD) is not an official device. vendor/ota/README.md says how to make it one, or build without COS_BUILD_TYPE=OFFICIAL)
+else ifeq ($(wildcard vendor/cos-priv/keys/keys.mk),)
+    $(warning This build is UNOFFICIAL, as there are no keys to sign it with. vendor/ota/README.md says how to make them)
+    COS_BUILD_TYPE := UNOFFICIAL
 endif
 
 COS_VERSION := $(COS_NUM_VER)-$(COS_CODENAME)-$(COS_BUILD)-$(COS_BUILD_TYPE)-$(COS_BUILD_DATE)
