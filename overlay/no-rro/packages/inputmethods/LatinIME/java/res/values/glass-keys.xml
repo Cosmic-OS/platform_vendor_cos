@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="key_edge_top">#FFFFFFFF</color>
+    <color name="key_edge_middle">#14000000</color>
+    <color name="key_edge_bottom">#2E000000</color>
+    <color name="key_sheen">#66FFFFFF</color>
+</resources>

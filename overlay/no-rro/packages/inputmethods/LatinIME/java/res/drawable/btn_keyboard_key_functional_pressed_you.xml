@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- A key of glass: light on its edge, strongest at the top, and a sheen below that -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <gradient
+                android:angle="270"
+                android:startColor="@color/key_edge_top"
+                android:centerColor="@color/key_edge_middle"
+                android:endColor="@color/key_edge_bottom" />
+            <padding android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <item android:left="0.75dp" android:top="0.75dp" android:right="0.75dp" android:bottom="0.75dp">
+        <shape>
+            <solid android:color="@color/keyboard_key_functional_pressed_color_you" />
+            <corners android:radius="11.25dp" />
+        </shape>
+    </item>
+    <item android:left="0.75dp" android:top="0.75dp" android:right="0.75dp" android:bottom="0.75dp">
+        <shape>
+            <gradient
+                android:angle="270"
+                android:startColor="@color/key_sheen"
+                android:centerColor="@android:color/transparent"
+                android:endColor="@android:color/transparent" />
+            <corners android:radius="11.25dp" />
+        </shape>
+    </item>
+</layer-list>

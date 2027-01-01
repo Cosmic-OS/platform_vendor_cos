@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Our letters are wider than Android's, and would run over the edge of 7 and 9 -->
+    <style name="KeyboardView.You_Common" parent="KeyboardView">
+        <item name="keyLabelOffCenterRatio">-125%</item>
+    </style>
+</resources>
