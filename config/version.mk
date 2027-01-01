@@ -12,9 +12,12 @@ else
     COS_BUILD_DATE := $(shell date -u +%Y%m%d)
 endif
 
-# We build unofficial by default
+# Builds are unofficial unless asked otherwise. Only devices that are listed in vendor/ota can be official: their phones
+# are told about updates from there, see its README.
 ifneq ($(COS_BUILD_TYPE),OFFICIAL)
     COS_BUILD_TYPE := UNOFFICIAL
+else ifeq ($(wildcard vendor/ota/devices/$(COS_BUILD).json),)
+    $(error $(COS_BUILD) is not an official device. vendor/ota/README.md says how to make it one, or build without COS_BUILD_TYPE=OFFICIAL)
 endif
 
 COS_VERSION := $(COS_NUM_VER)-$(COS_CODENAME)-$(COS_BUILD)-$(COS_BUILD_TYPE)-$(COS_BUILD_DATE)
