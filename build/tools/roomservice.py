@@ -252,6 +252,15 @@ def add_to_manifest(dependencies):
     f.close()
 
 
+def sync(paths):
+    if dryrun:
+        return
+    if subprocess.run(['repo', 'sync', '--force-sync'] + paths).returncode:
+        print(f'Could not sync {", ".join(paths)}.')
+        print('Run breakfast again once the reason above is solved.')
+        sys.exit(1)
+
+
 def fetch_dependencies(repo_path):
     print(f'Looking for dependencies in {repo_path}')
     dependencies_path = repo_path + '/cos.dependencies'
@@ -323,8 +332,7 @@ def fetch_dependencies(repo_path):
 
     if len(syncable_repos) > 0:
         print('Syncing dependencies')
-        if not dryrun:
-            subprocess.run(['repo', 'sync', '--force-sync'] + syncable_repos)
+        sync(list(dict.fromkeys(syncable_repos)))
 
     for deprepo in verify_repos:
         fetch_dependencies(deprepo)
@@ -417,7 +425,7 @@ else:
             add_to_manifest([device_repository])
 
             print('Syncing repository to retrieve project.')
-            subprocess.run(['repo', 'sync', '--force-sync', repo_path])
+            sync([repo_path])
             print('Repository synced!')
 
             fetch_dependencies(repo_path)
