@@ -43,10 +43,8 @@ if len(sys.argv) > 2:
 else:
     depsonly = None
 
-try:
-    device = product[product.index('_') + 1 :]
-except IndexError:
-    device = product
+# The device of cos_<device>, or the device itself
+device = product.split('_', 1)[-1]
 
 if not depsonly:
     print(
@@ -79,13 +77,6 @@ if not depsonly:
 local_manifests = r'.repo/local_manifests'
 if not os.path.exists(local_manifests):
     os.makedirs(local_manifests)
-
-
-def exists_in_tree(lm, path):
-    for child in lm.getchildren():
-        if child.attrib['path'] == path:
-            return True
-    return False
 
 
 # in-place prettyprint formatter
